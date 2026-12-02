@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SortSaathi — Know the Value. Dispose Responsibly.</title>
+  <meta name="description" content="SortSaathi helps you discover the value of your e-waste and dispose of it responsibly. Find indicative prices, safety guidelines, and nearby collection points.">
+  <meta name="theme-color" content="#1F6E43">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Leaflet.js for Maps -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+
+  <!-- Our Styles -->
+  <link rel="stylesheet" href="css/design-system.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/features.css">
+</head>
+<body>
+
+  <!-- ============================================== -->
+  <!-- QR ENTRY BANNER                                -->
+  <!-- ============================================== -->
+  <div class="qr-banner" id="qr-banner" role="status">
+    <span class="qr-banner-text">Welcome to SortSaathi</span>
+    <button class="qr-banner-dismiss" type="button" aria-label="Dismiss banner">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
+  </div>
+
+  <!-- ============================================== -->
+  <!-- TOP NAVIGATION (Desktop & Mobile)              -->
+  <!-- ============================================== -->
+  <header class="top-nav" id="top-nav">
+    <div class="top-nav-inner container">
+      <div class="top-nav-left">
+        <button class="top-nav-mobile-toggle" id="mobile-menu-toggle" type="button" aria-label="Open Quick Hub Menu" aria-expanded="false" aria-controls="mobile-menu" title="Quick Tools, Themes & Navigation">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="15" y1="18" y2="18"/></svg>
+        </button>
+
+        <a class="top-nav-logo" href="#home" data-navigate="home">
+          <span class="top-nav-logo-badge">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5"/><path d="M11 19h8.203a1.83 1.83 0 0 0 1.556-.89 1.784 1.784 0 0 0 0-1.775l-1.226-2.12"/><path d="m14 16-3 3 3 3"/><path d="M8.293 13.596 7.196 9.5 3.1 10.598"/><path d="m9.344 5.811 1.093-1.892A1.83 1.83 0 0 1 12 3a1.784 1.784 0 0 1 1.571.9l3.733 6.46"/><path d="m17.898 8.898 2.095 3.5"/><path d="m10.434 3.917 4.111.001"/></svg>
+          </span>
+          <span>SortSaathi</span>
+        </a>
+      </div>
+
+      <nav class="top-nav-links" aria-label="Primary">
+        <a class="top-nav-link active" href="#home" data-section="home">Home</a>
+        <a class="top-nav-link" href="#prices" data-section="prices">Prices</a>
+        <a class="top-nav-link" href="#dispose" data-section="dispose">Disposal</a>
+        <a class="top-nav-link" href="#safety" data-section="safety">Safety</a>
+        <a class="top-nav-link" href="#booths" data-section="booths">Booths</a>
+        <a class="top-nav-link" href="#pickup" data-section="pickup">Pickup</a>
+        <a class="top-nav-link" href="#learn" data-section="learn">Learn</a>
+      </nav>
+
+      <div class="top-nav-actions">
+        <button class="nav-action-btn" id="lang-toggle" type="button" aria-label="हिन्दी में बदलें" title="भाषा बदलें / Change Language">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+          <span class="lang-label">हि</span>
+        </button>
+        <button class="nav-action-btn" id="speech-toggle" type="button" aria-label="Read aloud" title="Read aloud / सुनें">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Quick Hub Slide-Out Drawer & Backdrop -->
+  <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
+  <aside class="mobile-menu" id="mobile-menu" aria-label="Quick Tools and Navigation" aria-hidden="true">
+    <div class="drawer-header">
+      <div class="drawer-brand">
+        <span class="top-nav-logo-badge">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5"/><path d="M11 19h8.203a1.83 1.83 0 0 0 1.556-.89 1.784 1.784 0 0 0 0-1.775l-1.226-2.12"/><path d="m14 16-3 3 3 3"/><path d="M8.293 13.596 7.196 9.5 3.1 10.598"/><path d="m9.344 5.811 1.093-1.892A1.83 1.83 0 0 1 12 3a1.784 1.784 0 0 1 1.571.9l3.733 6.46"/><path d="m17.898 8.898 2.095 3.5"/><path d="m10.434 3.917 4.111.001"/></svg>
+        </span>
+        <div>
+          <strong id="drawer-title">SortSaathi Quick Hub</strong>
+          <span class="drawer-subtitle" id="drawer-subtitle">Eco tools, themes & shortcuts</span>
+        </div>
+      </div>
+      <button type="button" class="drawer-close-btn" id="drawer-close-btn" aria-label="Close Quick Hub">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+
+    <div class="drawer-body">
+      <!-- Quick Lookup -->
+      <div class="drawer-section">
+        <label class="drawer-section-title" for="drawer-quick-search" id="drawer-search-label">Quick Item Search</label>
+        <div class="drawer-search-box">
+          <input type="search" id="drawer-quick-search" class="drawer-search-input" placeholder="e.g. phone, battery, cable...">
+          <button type="button" id="drawer-search-go" class="btn btn-primary btn-sm">Go</button>
+        </div>
+      </div>
+
+      <!-- Interactive Eco Theme Picker -->
+      <div class="drawer-section">
+        <span class="drawer-section-title" id="drawer-theme-label">Eco Theme Colour</span>
+        <div class="theme-picker-grid" data-theme-picker></div>
+      </div>
+
+      <!-- Quick Feature Shortcuts -->
+      <div class="drawer-section">
+        <span class="drawer-section-title" id="drawer-tools-label">Quick Features</span>
+        <div class="drawer-tools-grid">
+          <button type="button" class="drawer-tool-btn" id="drawer-calc-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg>
+            <span id="drawer-calc-text">Price Calculator</span>
+          </button>
+          <button type="button" class="drawer-tool-btn" id="drawer-qr-cart-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/></svg>
+            <span id="drawer-qr-cart-text">Simulate Cart QR</span>
+          </button>
+          <button type="button" class="drawer-tool-btn" id="drawer-qr-booth-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span id="drawer-qr-booth-text">Simulate Booth QR</span>
+          </button>
+          <button type="button" class="drawer-tool-btn" id="drawer-speech-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+            <span id="drawer-speech-text">Read Page Aloud</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Full Navigation -->
+      <div class="drawer-section">
+        <span class="drawer-section-title" id="drawer-nav-label">Explore Sections</span>
+        <nav class="drawer-nav-list" aria-label="Quick Hub navigation">
+          <a class="mobile-menu-link" href="#home" data-section="home">
+            <span class="drawer-link-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
+            <span class="drawer-link-text">Home</span>
+          </a>
+          <a class="mobile-menu-link" href="#prices" data-section="prices">
+            <span class="drawer-link-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></svg></span>
+            <span class="drawer-link-text">E-Waste Prices</span>
+            <span class="drawer-link-badge">12</span>
+          </a>
+          <a class="mobile-menu-link" href="#dispose" data-section="dispose">
+            <span class="drawer-link-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5"/><path d="M11 19h8.203a1.83 1.83 0 0 0 1.556-.89 1.784 1.784 0 0 0 0-1.775l-1.226-2.12"/><path d="m14 16-3 3 3 3"/></svg></span>
+            <span class="drawer-link-text">How to Dispose</span>
+            <span class="drawer-link-badge">5</span>
+          </a>
+          <a class="mobile-menu-link" href="#safety" data-section="safety">
+            <span class="drawer-link-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span>
+            <span class="drawer-link-text">Safety Guidelines</span>
+          </a>
+          <a class="mobile-menu-link" href="#recyclables" data-section="recyclables">
+            <span class="drawer-link-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/></svg></span>
+            <span class="drawer-link-text">Recyclable Materials</span>
+            <span class="drawer-link-badge">6</span>
+          </a>
+          <a class="mobile-menu-link" href="#booths" data-section="booths">
+            <span class="drawer-link-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+            <span class="drawer-link-text">Find a Booth</span>
+            <span class="drawer-link-badge">5</span>
+          </a>
+          <a class="mobile-menu-link" href="#pickup" data-section="pickup">
+            <span class="drawer-link-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg></span>
+            <span class="drawer-link-text">Request Pickup</span>
+          </a>
+          <a class="mobile-menu-link" href="#learn" data-section="learn">
+            <span class="drawer-link-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/></svg></span>
+            <span class="drawer-link-text">Learn About E-Waste</span>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============================================== -->
+  <!-- MAIN CONTENT                                   -->
+  <!-- ============================================== -->
+  <main id="main-content">
+
+    <!-- ======== SECTION: HOME ======== -->
+    <section class="page-section active" id="section-home" aria-label="Home">
+      <div class="hero">
+        <div class="hero-content container">
+          <div class="hero-text">
+            <h1 class="hero-title">Your old electronics<br>still have <span class="accent-text">value</span>.</h1>
+            <p class="hero-subtitle">Discover what your e-waste is worth and how to dispose of it responsibly.</p>
+            <div class="hero-cta-group">
+              <button class="btn btn-primary btn-lg" data-navigate="prices" type="button">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></svg>
+                Explore E-Waste Prices
+              </button>
+              <button class="btn btn-secondary btn-lg" data-navigate="dispose" type="button">How It Works</button>
+            </div>
+            <p class="hero-trust">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+              <span>Know the value. Dispose responsibly. Keep resources in use.</span>
+            </p>
+            <div class="hero-theme-strip">
+              <span class="hero-theme-label" id="hero-theme-label">Eco Palette:</span>
+              <div class="theme-picker-inline" data-theme-picker></div>
+            </div>
+          </div>
+          <div class="hero-illustration-slot" id="hero-illustration-slot"></div>
+        </div>
+      </div>
+
+      <!-- Category Strip -->
+      <div class="home-categories container">
+        <h2 class="section-title">What would you like to recycle?</h2>
+        <div class="category-strip" id="home-category-strip" role="list"></div>
+      </div>
+
+      <!-- Quick Stats -->
+      <div class="home-stats container animate-on-scroll">
+        <div class="info-card">
+          <span class="info-card-value">12</span>
+          <span class="info-card-label">E-Waste Categories</span>
+        </div>
+        <div class="info-card">
+          <span class="info-card-value">5</span>
+          <span class="info-card-label">Collection Booths</span>
+        </div>
+        <div class="info-card">
+          <span class="info-card-value">₹</span>
+          <span class="info-card-label">Transparent Pricing</span>
+        </div>
+      </div>
+
+      <!-- How It Works Preview -->
+      <div class="home-how-it-works container animate-on-scroll">
+        <h2 class="section-title">How It Works</h2>
+        <div class="how-it-works-grid">
+          <div class="how-step">
+            <div class="how-step-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            </div>
+            <h3>Identify & Check</h3>
+            <p>Find your item category and check its indicative value.</p>
+          </div>
+          <div class="how-step">
+            <div class="how-step-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <h3>Prepare Safely</h3>
+            <p>Follow our safety and preparation guidelines.</p>
+          </div>
+          <div class="how-step">
+            <div class="how-step-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5"/><path d="M11 19h8.203a1.83 1.83 0 0 0 1.556-.89 1.784 1.784 0 0 0 0-1.775l-1.226-2.12"/><path d="m14 16-3 3 3 3"/><path d="M8.293 13.596 7.196 9.5 3.1 10.598"/><path d="m9.344 5.811 1.093-1.892A1.83 1.83 0 0 1 12 3a1.784 1.784 0 0 1 1.571.9l3.733 6.46"/><path d="m17.898 8.898 2.095 3.5"/><path d="m10.434 3.917 4.111.001"/></svg>
+            </div>
+            <h3>Hand Over</h3>
+            <p>Give to a SortSaathi cart, booth, or schedule a pickup.</p>
+          </div>
+        </div>
+        <div class="text-center" style="margin-top: var(--space-6)">
+          <button class="btn btn-secondary" data-navigate="dispose" type="button">Learn More →</button>
+        </div>
+      </div>
+
+      <!-- FAQ Section on Home -->
+      <div class="home-faq container animate-on-scroll">
+        <section class="accordion" id="faq-container" aria-labelledby="faq-heading"></section>
+      </div>
+    </section>
+
+    <!-- ======== SECTION: PRICE EXPLORER ======== -->
+    <section class="page-section" id="section-prices" aria-label="E-Waste Prices" aria-hidden="true">
+      <div class="section-padding container">
+        <div class="price-explorer-header">
+          <h1>What is your e-waste worth?</h1>
+          <p>Explore indicative collection prices for common electronic waste.</p>
+        </div>
+
+        <!-- Search -->
+        <div class="search-container">
+          <div class="search-input-wrapper">
+            <span class="search-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            </span>
+            <input type="search" id="price-search" class="search-input" placeholder="Search your electronic item..." autocomplete="off" autocorrect="off" autocapitalize="none">
+            <button class="search-clear" id="price-search-clear" type="button" aria-label="Clear search" style="display:none">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="filter-group" id="price-filters" role="group" aria-label="Category filters"></div>
+
+        <!-- Disclaimer -->
+        <div class="price-disclaimer">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+          <span id="price-disclaimer-text">Prices shown are indicative demo values for illustration purposes only. Actual collection prices depend on condition, material composition, quantity, and local market rates.</span>
+        </div>
+
+        <!-- Product Grid -->
+        <div class="card-grid" id="price-grid"></div>
+
+        <!-- Price Calculator -->
+        <div class="calculator animate-on-scroll" id="price-calculator">
+          <h2>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg>
+            Quick Price Estimate
+          </h2>
+          <p>Select a category and enter quantity to get an estimated value.</p>
+          <div class="calculator-form">
+            <div class="calculator-fields">
+              <div class="form-group">
+                <label for="calc-category" class="form-label">Category</label>
+                <select id="calc-category" class="form-select"></select>
+              </div>
+              <div class="form-group">
+                <label for="calc-quantity" class="form-label">Quantity / Weight</label>
+                <div class="input-with-unit">
+                  <input type="number" id="calc-quantity" class="form-input" placeholder="Enter amount" min="0" step="0.5">
+                  <span class="input-unit" id="calc-unit">items</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="calculator-result" id="calc-result">
+            <span class="calc-label">Estimated Value Range</span>
+            <div class="calc-values">
+              <span class="calc-min" id="calc-min">₹0</span>
+              <span class="calc-separator">to</span>
+              <span class="calc-max" id="calc-max">₹0</span>
+            </div>
+            <p class="calculator-disclaimer">This is an estimate based on demo prices, not a guaranteed offer. Final value confirmed by collector.</p>
+          </div>
+        </div>
+
+        <div class="price-updated">
+          <p><span id="price-updated-label">Prices last updated</span>: <strong id="price-last-updated">15 Nov 2026</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== SECTION: HOW TO DISPOSE ======== -->
+    <section class="page-section" id="section-dispose" aria-label="How to Dispose" aria-hidden="true">
+      <div class="section-padding container">
+        <div class="section-header">
+          <h1>Give your electronics a responsible next step.</h1>
+          <p>Follow these simple steps to dispose of your e-waste safely and get fair value.</p>
+        </div>
+
+        <div class="disposal-steps" id="disposal-steps"></div>
+
+        <!-- Collection Options -->
+        <div class="collection-options animate-on-scroll">
+          <h2>Choose Your Collection Method</h2>
+          <div class="options-grid">
+            <div class="option-card">
+              <div class="option-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>
+              </div>
+              <h3>SortSaathi Cart</h3>
+              <p>Mobile collection vehicles visit your neighbourhood. Hand over small and medium electronics directly.</p>
+              <span class="option-tag">Most Convenient</span>
+            </div>
+            <div class="option-card">
+              <div class="option-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <h3>SortSaathi Booth</h3>
+              <p>Fixed neighbourhood collection points. Accept a wider range including bulky electronics and printers.</p>
+              <button class="btn btn-secondary btn-sm" data-navigate="booths" type="button">Find a Booth →</button>
+            </div>
+            <div class="option-card">
+              <div class="option-card-accent">
+                <div class="option-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+                </div>
+                <h3>Request a Pickup</h3>
+                <p>For bulky items or large quantities. Schedule a collection from your home or office.</p>
+                <button class="btn btn-accent btn-sm" data-navigate="pickup" type="button">Request Pickup →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== SECTION: SAFETY ======== -->
+    <section class="page-section" id="section-safety" aria-label="Safety Guidelines" aria-hidden="true">
+      <div class="section-padding container">
+        <div class="section-header">
+          <h1>Dispose smartly. Stay safe.</h1>
+          <p>Follow these guidelines to handle e-waste safely before handing it over for collection.</p>
+        </div>
+
+        <div class="safety-grid" id="safety-content"></div>
+      </div>
+    </section>
+
+    <!-- ======== SECTION: RECYCLABLES ======== -->
+    <section class="page-section" id="section-recyclables" aria-label="Other Recyclable Materials" aria-hidden="true">
+      <div class="section-padding container">
+        <div class="section-header">
+          <h1>Other recyclable materials</h1>
+          <p>SortSaathi booths also accept common recyclable materials. E-waste remains our primary focus.</p>
+        </div>
+
+        <div class="recyclables-grid card-grid" id="recyclables-grid"></div>
+
+        <div class="price-disclaimer" style="margin-top: var(--space-6)">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+          <span>Recyclable material prices are indicative demo values. Final prices depend on material quality, weight, and local market rates.</span>
+        </div>
+
+        <div class="text-center" style="margin-top: var(--space-8)">
+          <button class="btn btn-primary" data-navigate="prices" type="button">← Back to E-Waste Prices</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== SECTION: FIND A BOOTH ======== -->
+    <section class="page-section" id="section-booths" aria-label="Find a Booth" aria-hidden="true">
+      <div class="section-padding">
+        <div class="container">
+          <div class="section-header">
+            <h1>Find your nearest collection point.</h1>
+            <p>Locate a SortSaathi booth near you and check what materials they accept.</p>
+          </div>
+        </div>
+
+        <div class="booth-locator container">
+          <div class="booth-sidebar">
+            <!-- Search -->
+            <div class="booth-search-wrapper">
+              <input type="search" id="booth-search" class="form-input" placeholder="Search by area or booth name..." autocomplete="off">
+            </div>
+
+            <!-- Filters -->
+            <div class="booth-filters" id="booth-filters">
+              <h3>Filter by:</h3>
+              <label class="booth-filter-item">
+                <input type="checkbox" value="mobile-phones"> E-waste collection
+              </label>
+              <label class="booth-filter-item">
+                <input type="checkbox" value="battery"> Battery collection
+              </label>
+              <label class="booth-filter-item">
+                <input type="checkbox" value="bulky"> Bulky electronics
+              </label>
+            </div>
+
+            <!-- Google Maps Index Bar -->
+            <div class="booth-index-section">
+              <div class="booth-index-header">
+                <span class="booth-index-title" id="booth-index-title">Google Maps Index</span>
+                <span class="booth-index-subtitle" id="booth-index-subtitle">Tap a pin to view real-life location</span>
+              </div>
+              <div class="booth-index-bar" id="booth-index-bar" role="group" aria-label="Google Maps Booth Index"></div>
+            </div>
+
+            <!-- Booth List -->
+            <div class="booth-list" id="booth-list"></div>
+
+            <p class="demo-notice">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+              Booth locations shown are demo data. Verified locations will be added.
+            </p>
+          </div>
+
+          <div class="booth-map-container">
+            <div class="booth-map-toolbar">
+              <div class="booth-map-tabs" role="tablist" aria-label="Map view mode">
+                <button type="button" class="booth-map-tab active" id="map-tab-google" data-map-mode="google" role="tab" aria-selected="true">
+                  Google Maps (Live)
+                </button>
+                <button type="button" class="booth-map-tab" id="map-tab-pins" data-map-mode="pins" role="tab" aria-selected="false">
+                  All Booths Pin Map
+                </button>
+              </div>
+              <a id="booth-map-external-link" class="booth-map-open-btn" href="https://www.google.com/maps/search/?api=1&query=Sector+15+Community+Centre,+Noida,+Uttar+Pradesh" target="_blank" rel="noopener">
+                Open in Google Maps ↗
+              </a>
+            </div>
+            <div class="booth-map-active-bar" id="booth-map-active-bar">
+              <span class="booth-index-badge" id="active-booth-index">#1</span>
+              <span class="booth-active-name" id="active-booth-name">SortSaathi Booth — Sector 15</span>
+            </div>
+            <div id="google-map-wrapper" class="google-map-wrapper">
+              <iframe
+                id="google-map-frame"
+                class="google-map-frame"
+                title="SortSaathi Booth Real-Life Google Maps Location"
+                src="https://maps.google.com/maps?q=Sector%2015%20Community%20Centre%2C%20Noida%2C%20Uttar%20Pradesh&z=14&output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen>
+              </iframe>
+            </div>
+            <div id="booth-map" class="booth-map" style="display:none"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== SECTION: REQUEST PICKUP ======== -->
+    <section class="page-section" id="section-pickup" aria-label="Request Pickup" aria-hidden="true">
+      <div class="section-padding container">
+        <div class="section-header">
+          <h1>Request a Pickup</h1>
+          <p>Schedule a collection for bulky or multiple electronic items from your location.</p>
+        </div>
+
+        <div class="pickup-wrapper">
+          <form id="pickup-form" class="pickup-form" novalidate>
+            <p class="form-prototype-notice">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+              This is a prototype form. Submissions are simulated for demonstration.
+            </p>
+
+            <div class="form-group">
+              <label for="pickup-name" class="form-label">Name <span aria-hidden="true">*</span></label>
+              <input type="text" id="pickup-name" name="name" class="form-input" required autocomplete="name" placeholder="Your full name">
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="pickup-phone" class="form-label">Contact Number <span aria-hidden="true">*</span></label>
+                <input type="tel" id="pickup-phone" name="phone" class="form-input" required autocomplete="tel" placeholder="10-digit mobile number" inputmode="numeric" maxlength="10">
+              </div>
+
+              <div class="form-group">
+                <label for="pickup-locality" class="form-label">Locality / PIN Code <span aria-hidden="true">*</span></label>
+                <input type="text" id="pickup-locality" name="locality" class="form-input" required placeholder="Area name or PIN code">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="pickup-category" class="form-label">Item Category <span aria-hidden="true">*</span></label>
+                <select id="pickup-category" name="category" class="form-select" required></select>
+              </div>
+
+              <div class="form-group">
+                <label for="pickup-quantity" class="form-label">Approx. Quantity <span aria-hidden="true">*</span></label>
+                <input type="text" id="pickup-quantity" name="quantity" class="form-input" required placeholder="e.g. 2 items, 5 kg">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="pickup-date" class="form-label">Preferred Pickup Date</label>
+              <input type="date" id="pickup-date" name="date" class="form-input">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Item Photo (Optional)</label>
+              <div class="form-file" id="pickup-photo-zone">
+                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+                <span>Tap to upload or drag a photo here</span>
+                <input type="file" id="pickup-photo" name="photo" accept="image/*" class="visually-hidden">
+              </div>
+              <div id="pickup-photo-preview" style="display:none"></div>
+            </div>
+
+            <div class="form-group">
+              <label for="pickup-notes" class="form-label">Additional Information</label>
+              <textarea id="pickup-notes" name="notes" class="form-textarea" rows="3" placeholder="Any details about the items, access instructions, etc."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg btn-full">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>
+              Request Pickup
+            </button>
+          </form>
+
+          <div id="pickup-confirmation" style="display:none"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== SECTION: LEARN ======== -->
+    <section class="page-section" id="section-learn" aria-label="Learn About E-Waste" aria-hidden="true">
+      <div class="section-padding container">
+        <div class="section-header">
+          <h1>Learn About E-Waste</h1>
+          <p>Understanding why responsible e-waste disposal matters — for your health, the environment, and the economy.</p>
+        </div>
+
+        <div class="learn-content" id="education-content"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================== -->
+  <!-- CATEGORY DETAIL MODAL                          -->
+  <!-- ============================================== -->
+  <dialog id="category-modal" class="modal">
+    <div class="modal-header">
+      <button class="modal-close" type="button" aria-label="Close details">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+      <button class="modal-back-btn btn btn-secondary btn-sm" type="button" onclick="document.getElementById('category-modal').close()">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+        Back to all prices
+      </button>
+    </div>
+    <div class="modal-body"></div>
+  </dialog>
+
+  <!-- ============================================== -->
+  <!-- FOOTER                                         -->
+  <!-- ============================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <span class="footer-logo">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5"/><path d="M11 19h8.203a1.83 1.83 0 0 0 1.556-.89 1.784 1.784 0 0 0 0-1.775l-1.226-2.12"/><path d="m14 16-3 3 3 3"/><path d="M8.293 13.596 7.196 9.5 3.1 10.598"/><path d="m9.344 5.811 1.093-1.892A1.83 1.83 0 0 1 12 3a1.784 1.784 0 0 1 1.571.9l3.733 6.46"/><path d="m17.898 8.898 2.095 3.5"/><path d="m10.434 3.917 4.111.001"/></svg>
+            SortSaathi
+          </span>
+          <p>Know the value. Dispose responsibly.</p>
+        </div>
+        <div class="footer-links">
+          <a href="#prices" data-navigate="prices">E-Waste Prices</a>
+          <a href="#dispose" data-navigate="dispose">How to Dispose</a>
+          <a href="#safety" data-navigate="safety">Safety Guidelines</a>
+          <a href="#booths" data-navigate="booths">Find a Booth</a>
+          <a href="#pickup" data-navigate="pickup">Request Pickup</a>
+          <a href="#learn" data-navigate="learn">Learn</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 SortSaathi. Prices are indicative. <a href="#learn">Learn more about responsible e-waste disposal</a>.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================== -->
+  <!-- BOTTOM NAVIGATION (Mobile)                     -->
+  <!-- ============================================== -->
+  <nav class="bottom-nav" aria-label="Mobile navigation">
+    <button class="bottom-nav-item active" data-section="home" type="button" aria-label="Home">
+      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+      <span>Home</span>
+    </button>
+    <button class="bottom-nav-item" data-section="prices" type="button" aria-label="E-Waste Prices">
+      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></svg>
+      <span>Prices</span>
+    </button>
+    <button class="bottom-nav-item" data-section="dispose" type="button" aria-label="How to Dispose">
+      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5"/><path d="M11 19h8.203a1.83 1.83 0 0 0 1.556-.89 1.784 1.784 0 0 0 0-1.775l-1.226-2.12"/><path d="m14 16-3 3 3 3"/><path d="M8.293 13.596 7.196 9.5 3.1 10.598"/><path d="m9.344 5.811 1.093-1.892A1.83 1.83 0 0 1 12 3a1.784 1.784 0 0 1 1.571.9l3.733 6.46"/><path d="m17.898 8.898 2.095 3.5"/><path d="m10.434 3.917 4.111.001"/></svg>
+      <span>Dispose</span>
+    </button>
+    <button class="bottom-nav-item" data-section="booths" type="button" aria-label="Find a Booth">
+      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+      <span>Booths</span>
+    </button>
+    <button class="bottom-nav-item" data-section="learn" type="button" aria-label="More">
+      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+      <span>More</span>
+    </button>
+  </nav>
+
+  <!-- ============================================== -->
+  <!-- SCRIPTS                                        -->
+  <!-- ============================================== -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
+  <script src="js/data.js"></script>
+  <script src="js/illustrations.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/speech.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/price-explorer.js"></script>
+  <script src="js/booth-locator.js"></script>
+  <script src="js/pickup-form.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

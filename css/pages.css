@@ -1,0 +1,913 @@
+/**
+ * SortSaathi — Page Layouts & Feature Views
+ *
+ * Implements specific screen layouts for all single-page application views:
+ * Home/Hero, Price Explorer, Category Detail Modal, How to Dispose, Safety,
+ * Recyclables, Booth Locator, Pickup Request Form, and Learn/Education.
+ * Mobile-first architecture with progressive enhancement across breakpoints.
+ */
+
+/* ==========================================================================
+   1. Page Section Base (SPA Routing View Containers)
+   ========================================================================== */
+.page-section {
+  display: none;
+  width: 100%;
+  padding-block: var(--space-6);
+  opacity: 0;
+}
+
+.page-section.active {
+  display: block;
+  opacity: 1;
+  animation: pageViewFadeIn var(--transition-base) cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes pageViewFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-header {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto var(--space-8);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.page-title {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-charcoal);
+  line-height: var(--line-height-tight);
+}
+
+.page-subtitle {
+  font-size: var(--font-size-base);
+  color: var(--color-charcoal-muted);
+  line-height: var(--line-height-normal);
+}
+
+/* ==========================================================================
+   2. Hero Section (#home)
+   ========================================================================== */
+.hero {
+  min-height: 90dvh; /* Shows partial content below fold to encourage scrolling */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding-block: var(--space-6) var(--space-10);
+  padding-inline: var(--space-4);
+  gap: var(--space-6);
+  position: relative;
+}
+
+.hero-grid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-6);
+  width: 100%;
+  max-width: var(--container-max-width);
+}
+
+.hero-content {
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.hero-title {
+  font-size: clamp(2rem, 6vw, 3.25rem);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-charcoal);
+  line-height: 1.15;
+  animation: heroFadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-subtitle {
+  font-size: var(--font-size-lg);
+  color: var(--color-charcoal-muted);
+  line-height: var(--line-height-normal);
+  max-width: 52ch;
+  animation: heroFadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+}
+
+.hero-cta-group {
+  display: flex;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: var(--space-2);
+  animation: heroFadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+}
+
+.hero-image {
+  max-width: 500px;
+  width: 100%;
+  margin: 0 auto;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  background-color: var(--color-pale-sage);
+  aspect-ratio: 4 / 3;
+  animation: heroFadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both;
+}
+
+.hero-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-trust {
+  font-size: var(--font-size-sm);
+  color: var(--color-charcoal-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.hero-trust svg {
+  width: 18px;
+  height: 18px;
+  color: var(--color-sage);
+}
+
+.hero-categories {
+  width: 100%;
+  max-width: var(--container-max-width);
+  margin-top: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.hero-categories-title {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-charcoal);
+  padding-inline: var(--space-2);
+}
+
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   3. Price Explorer (#prices)
+   ========================================================================== */
+.price-explorer-header {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto var(--space-6);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.price-search {
+  width: 100%;
+  margin-bottom: var(--space-4);
+}
+
+.price-filters {
+  display: flex;
+  justify-content: center;
+  margin-bottom: var(--space-6);
+  width: 100%;
+}
+
+.price-grid {
+  margin-bottom: var(--space-8);
+}
+
+.price-updated {
+  font-size: var(--font-size-xs);
+  color: var(--color-charcoal-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  margin-top: var(--space-4);
+}
+
+.price-disclaimer {
+  background-color: rgba(197, 185, 163, 0.28);
+  border: 1px solid var(--color-stone);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  font-size: var(--font-size-xs);
+  color: var(--color-charcoal-muted);
+  line-height: 1.5;
+  margin-top: var(--space-6);
+  max-width: 760px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+/* ==========================================================================
+   4. Category Detail Modal (dialog #category-modal)
+   ========================================================================== */
+#category-modal {
+  /* Inherits dialog styles from components.css */
+}
+
+.detail-hero {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+  background-color: var(--color-pale-sage);
+}
+
+.detail-hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.detail-badge {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  z-index: 2;
+}
+
+.detail-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-block: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.detail-price-box {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+.detail-price {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-terracotta);
+}
+
+.detail-unit {
+  font-size: var(--font-size-sm);
+  color: var(--color-charcoal-muted);
+}
+
+.detail-sections {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  margin-block: var(--space-4);
+}
+
+.detail-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.detail-section-title {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-charcoal);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.detail-section-title svg {
+  width: 20px;
+  height: 20px;
+  color: var(--color-sage);
+}
+
+.detail-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.detail-list-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  font-size: var(--font-size-sm);
+  color: var(--color-charcoal);
+  line-height: var(--line-height-normal);
+}
+
+.detail-list-item svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--color-sage);
+}
+
+.detail-factors-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.detail-back {
+  width: 100%;
+  margin-top: var(--space-4);
+}
+
+/* ==========================================================================
+   5. How to Dispose (#dispose)
+   ========================================================================== */
+.dispose-steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: 800px;
+  margin: 0 auto var(--space-10);
+  position: relative;
+}
+
+.dispose-options {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+  max-width: 1050px;
+  margin-inline: auto;
+}
+
+.dispose-option-card {
+  background-color: var(--color-white);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  border: 1px solid var(--color-border-subtle);
+  text-align: center;
+  align-items: center;
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform var(--transition-base),
+    box-shadow var(--transition-base);
+}
+
+.dispose-option-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.dispose-option-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-pale-sage);
+  color: var(--color-sage);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dispose-option-icon svg {
+  width: 32px;
+  height: 32px;
+}
+
+.dispose-option-title {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-charcoal);
+}
+
+.dispose-option-text {
+  font-size: var(--font-size-base);
+  color: var(--color-charcoal-muted);
+  line-height: var(--line-height-normal);
+}
+
+/* ==========================================================================
+   6. Safety (#safety)
+   ========================================================================== */
+.safety-header {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto var(--space-8);
+}
+
+.safety-alert {
+  max-width: 900px;
+  margin: 0 auto var(--space-8);
+}
+
+.safety-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+  max-width: 1000px;
+  margin-inline: auto;
+}
+
+.safety-group {
+  background-color: var(--color-white);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--color-border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.safety-group-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.safety-group-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-pale-sage);
+  color: var(--color-sage);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.safety-group-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.safety-group-title {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-charcoal);
+}
+
+/* ==========================================================================
+   7. Recyclables (#recyclables)
+   ========================================================================== */
+.recyclables-header {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto var(--space-8);
+}
+
+.recyclables-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+  max-width: 1000px;
+  margin-inline: auto;
+}
+
+.recyclable-card {
+  background-color: var(--color-white);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  box-shadow: var(--shadow-sm);
+  opacity: 0.95;
+  transition:
+    opacity var(--transition-fast),
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.recyclable-card:hover {
+  opacity: 1;
+  border-color: var(--color-stone);
+  box-shadow: var(--shadow-md);
+}
+
+.recyclable-card-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.recyclable-card-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  background-color: rgba(197, 185, 163, 0.25);
+  color: var(--color-charcoal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.recyclable-card-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.recyclable-card-title {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-charcoal);
+}
+
+.recyclable-card-price {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-terracotta);
+}
+
+/* ==========================================================================
+   8. Booth Locator (#booths)
+   ========================================================================== */
+.booth-locator {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  max-width: var(--container-max-width);
+  margin-inline: auto;
+}
+
+.booth-controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.booth-search {
+  width: 100%;
+}
+
+.booth-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  background-color: var(--color-white);
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border-subtle);
+}
+
+.booth-filter-label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-sm);
+  color: var(--color-charcoal);
+  cursor: pointer;
+}
+
+.booth-filter-label input[type="checkbox"] {
+  accent-color: var(--color-sage);
+}
+
+.booth-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-height: 600px;
+  overflow-y: auto;
+  padding-right: var(--space-1);
+}
+
+.booth-map {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  min-height: 380px;
+  max-height: 600px;
+  background-color: var(--color-pale-sage);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  border: 1px solid rgba(56, 81, 63, 0.2);
+  box-shadow: var(--shadow-sm);
+  position: relative;
+}
+
+/* Leaflet/Custom Map container reset inside booth-map */
+.booth-map .leaflet-container {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+
+/* ==========================================================================
+   9. Pickup Form (#pickup)
+   ========================================================================== */
+.pickup-container {
+  max-width: 680px;
+  margin-inline: auto;
+  width: 100%;
+}
+
+.pickup-form {
+  background-color: var(--color-white);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6) var(--space-5);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--color-border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+  width: 100%;
+}
+
+.pickup-confirmation {
+  display: none;
+  background-color: var(--color-white);
+  border-radius: var(--radius-xl);
+  padding: var(--space-8) var(--space-6);
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--color-border-subtle);
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.pickup-confirmation.active {
+  display: flex;
+  animation: pageViewFadeIn var(--transition-base) forwards;
+}
+
+.pickup-confirmation-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-pale-sage);
+  color: var(--color-sage);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pickup-confirmation-icon svg {
+  width: 36px;
+  height: 36px;
+}
+
+/* ==========================================================================
+   10. Learn (#learn)
+   ========================================================================== */
+.learn-header {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto var(--space-8);
+}
+
+.learn-section {
+  margin-bottom: var(--space-12);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.learn-materials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--space-5);
+}
+
+.material-card {
+  background-color: var(--color-white);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  border: 1px solid var(--color-border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  box-shadow: var(--shadow-sm);
+}
+
+.material-card-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-pale-sage);
+  color: var(--color-sage);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.material-card-title {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-charcoal);
+}
+
+.material-card-text {
+  font-size: var(--font-size-sm);
+  color: var(--color-charcoal-muted);
+  line-height: var(--line-height-normal);
+}
+
+.learn-tips {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.tip-card {
+  display: flex;
+  gap: var(--space-4);
+  align-items: flex-start;
+  padding: var(--space-4) var(--space-5);
+  background-color: var(--color-white);
+  border-radius: var(--radius-md);
+  border-left: 4px solid var(--color-sage);
+  box-shadow: var(--shadow-sm);
+}
+
+.tip-icon {
+  color: var(--color-sage);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.tip-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.tip-title {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-charcoal);
+  margin-bottom: 2px;
+}
+
+.tip-text {
+  font-size: var(--font-size-sm);
+  color: var(--color-charcoal-muted);
+  line-height: var(--line-height-normal);
+}
+
+.learn-infographic {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+  align-items: center;
+  background-color: var(--color-white);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--color-border-subtle);
+}
+
+.learn-infographic-image {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background-color: var(--color-pale-sage);
+}
+
+.learn-infographic-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.learn-infographic-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* ==========================================================================
+   11. Responsive Breakpoints (Mobile-First Upward Progression)
+   ========================================================================== */
+
+/* Tablet & Up (min-width: 768px) */
+@media (min-width: 768px) {
+  /* Hero transforms into 2-column layout */
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: var(--space-8);
+    text-align: left;
+  }
+
+  .hero-content {
+    align-items: flex-start;
+  }
+
+  .hero-cta-group {
+    justify-content: flex-start;
+  }
+
+  .hero-trust {
+    justify-content: flex-start;
+  }
+
+  /* Dispose Steps in timeline layout */
+  .dispose-steps {
+    position: relative;
+    padding-left: var(--space-4);
+  }
+
+  .dispose-options {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  /* Safety Grid 2 columns */
+  .safety-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Recyclables 2 columns on tablet */
+  .recyclables-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Pickup form padding and two-column fields */
+  .pickup-form {
+    padding: var(--space-8);
+  }
+
+  .form-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Learn Infographic side-by-side */
+  .learn-infographic {
+    grid-template-columns: 1fr 1fr;
+    padding: var(--space-8);
+  }
+
+  /* Map aspect ratio */
+  .booth-map {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+/* Desktop & Up (min-width: 1024px) */
+@media (min-width: 1024px) {
+  /* Recyclables 3 columns */
+  .recyclables-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  /* Booth locator side-by-side layout (Controls/List left, Map right) */
+  .booth-locator {
+    display: grid;
+    grid-template-columns: 1fr 1.35fr;
+    gap: var(--space-8);
+    align-items: start;
+  }
+
+  .booth-map {
+    aspect-ratio: auto;
+    height: 600px;
+    position: sticky;
+    top: calc(var(--top-nav-height) + var(--space-4));
+  }
+}
+
+/* Large Desktop (min-width: 1280px) */
+@media (min-width: 1280px) {
+  .hero-grid {
+    gap: var(--space-12);
+  }
+
+  .card-grid {
+    gap: var(--space-8);
+  }
+}

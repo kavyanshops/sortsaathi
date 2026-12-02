@@ -1,0 +1,374 @@
+/**
+ * SortSaathi — Design System Foundation
+ * 
+ * Defines core design tokens, CSS custom properties, modern minimal reset,
+ * accessible utilities, and media query preferences.
+ * Mobile-first responsive baseline for the SortSaathi e-waste platform.
+ */
+
+/* ==========================================================================
+   Google Fonts Import
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+/* ==========================================================================
+   1. CSS Custom Properties (Design Tokens)
+   ========================================================================== */
+:root {
+  /* --- Brand & Theme Colors --- */
+  --color-charcoal: #222926;          /* Primary text, headings, dark surfaces */
+  --color-sage: #1F6E43;              /* Primary brand color, vibrant eco forest green */
+  --color-sage-hover: #165232;        /* Button hover & interactive active state */
+  --color-eco-accent: #2E9E5B;        /* Botanical highlight green for accents & progress */
+  --color-sage-rgb: 31, 110, 67;      /* RGB helper for alpha tints */
+  --color-stone: #C7BEA8;             /* Secondary backgrounds, soft borders */
+  --color-offwhite: #F4F7F2;          /* Main application canvas background */
+  --color-terracotta: #D96B34;        /* Highlights, prices, calls-to-action */
+  --color-terracotta-hover: #BD5825;  /* Hover state for terracotta elements */
+  --color-pale-sage: #DCF0E4;         /* Info cards, chips, soft pill backdrops */
+  --color-white: #FFFFFF;             /* Pure card backgrounds, modals */
+
+  /* --- Derived Alpha & Semantic States --- */
+  --color-charcoal-rgb: 37, 43, 42;
+  --color-charcoal-muted: rgba(37, 43, 42, 0.7);
+  --color-charcoal-light: rgba(37, 43, 42, 0.45);
+  --color-charcoal-faint: rgba(37, 43, 42, 0.12);
+  --color-border-subtle: rgba(37, 43, 42, 0.08);
+  --color-border-default: rgba(37, 43, 42, 0.16);
+  --color-border-focus: var(--color-sage);
+  --color-success: #2E7D32;
+  --color-success-bg: #E8F5E9;
+  --color-danger: #C62828;
+  --color-danger-bg: #FFEBEE;
+  --color-warning: #D97706;
+  --color-warning-bg: #FEF3C7;
+
+  /* --- Typography --- */
+  --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  
+  /* Fluid font sizes using clamp(min, preferred, max) */
+  --font-size-xs: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);    /* 12px -> 13px */
+  --font-size-sm: clamp(0.8125rem, 0.78rem + 0.2vw, 0.875rem);    /* 13px -> 14px */
+  --font-size-base: clamp(0.9375rem, 0.9rem + 0.2vw, 1rem);       /* 15px -> 16px */
+  --font-size-md: clamp(1rem, 0.96rem + 0.3vw, 1.125rem);         /* 16px -> 18px */
+  --font-size-lg: clamp(1.125rem, 1.05rem + 0.4vw, 1.25rem);      /* 18px -> 20px */
+  --font-size-xl: clamp(1.25rem, 1.15rem + 0.6vw, 1.5rem);        /* 20px -> 24px */
+  --font-size-2xl: clamp(1.5rem, 1.35rem + 0.8vw, 1.875rem);      /* 24px -> 30px */
+  --font-size-3xl: clamp(1.75rem, 1.5rem + 1.25vw, 2.25rem);      /* 28px -> 36px */
+
+  /* Line Heights */
+  --line-height-tight: 1.2;
+  --line-height-normal: 1.6;
+  --line-height-loose: 1.8;
+
+  /* Font Weights */
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* --- Spacing Scale (4px base) --- */
+  --space-1: 0.25rem;   /* 4px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-5: 1.25rem;   /* 20px */
+  --space-6: 1.5rem;    /* 24px */
+  --space-8: 2rem;      /* 32px */
+  --space-10: 2.5rem;   /* 40px */
+  --space-12: 3rem;     /* 48px */
+  --space-16: 4rem;     /* 64px */
+
+  /* --- Border Radii --- */
+  --radius-sm: 0.5rem;      /* 8px */
+  --radius-md: 0.75rem;     /* 12px */
+  --radius-lg: 1rem;        /* 16px */
+  --radius-xl: 1.5rem;      /* 24px */
+  --radius-full: 9999px;    /* Pill / circular */
+
+  /* --- Shadows (Charcoal alpha based) --- */
+  --shadow-sm: 0 1px 3px rgba(37, 43, 42, 0.08), 0 1px 2px rgba(37, 43, 42, 0.04);
+  --shadow-md: 0 4px 12px rgba(37, 43, 42, 0.1), 0 2px 4px rgba(37, 43, 42, 0.06);
+  --shadow-lg: 0 12px 28px rgba(37, 43, 42, 0.12), 0 4px 8px rgba(37, 43, 42, 0.08);
+
+  /* --- Transitions --- */
+  --transition-fast: 0.15s ease;
+  --transition-base: 0.25s ease;
+  --transition-slow: 0.35s ease;
+
+  /* --- Z-Indices --- */
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-modal: 300;
+  --z-toast: 400;
+
+  /* --- Layout & Touch Ergonomics --- */
+  --container-max-width: 1200px;
+  --touch-target-min: 48px;
+  --bottom-nav-height: 64px;
+  --top-nav-height: 64px;
+}
+
+/* ==========================================================================
+   2. Modern Minimal CSS Reset
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  tab-size: 4;
+}
+
+body {
+  font-family: var(--font-primary);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-normal);
+  color: var(--color-charcoal);
+  background-color: var(--color-offwhite);
+  line-height: var(--line-height-normal);
+  min-height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+img,
+video,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+/* Headings */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+  color: var(--color-charcoal);
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(1.75rem, 5vw, 2.75rem);
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: clamp(1.5rem, 4vw, 2.25rem);
+  letter-spacing: -0.015em;
+}
+
+h3 {
+  font-size: clamp(1.25rem, 3vw, 1.75rem);
+  letter-spacing: -0.01em;
+}
+
+h4 {
+  font-size: clamp(1.125rem, 2.5vw, 1.35rem);
+}
+
+h5 {
+  font-size: var(--font-size-md);
+}
+
+h6 {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Readable Paragraph Width */
+p {
+  max-width: 65ch;
+}
+
+/* ==========================================================================
+   3. Utility Classes
+   ========================================================================== */
+
+/* Container */
+.container {
+  width: 100%;
+  max-width: var(--container-max-width);
+  margin-inline: auto;
+  padding-inline: var(--space-4);
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding-inline: var(--space-6);
+  }
+}
+
+@media (min-width: 1024px) {
+  .container {
+    padding-inline: var(--space-8);
+  }
+}
+
+/* Section Padding */
+.section-padding {
+  padding-block: var(--space-12);
+}
+
+@media (min-width: 768px) {
+  .section-padding {
+    padding-block: var(--space-16);
+  }
+}
+
+/* Typography Utilities */
+.text-center {
+  text-align: center;
+}
+
+.text-left {
+  text-align: left;
+}
+
+.text-right {
+  text-align: right;
+}
+
+.accent-text {
+  color: var(--color-terracotta);
+}
+
+.text-muted {
+  color: var(--color-charcoal-muted);
+}
+
+.text-sm {
+  font-size: var(--font-size-sm);
+}
+
+.text-xs {
+  font-size: var(--font-size-xs);
+}
+
+.font-medium {
+  font-weight: var(--font-weight-medium);
+}
+
+.font-semibold {
+  font-weight: var(--font-weight-semibold);
+}
+
+.font-bold {
+  font-weight: var(--font-weight-bold);
+}
+
+/* Accessible Screen Reader Only */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Demo Data Badge */
+.demo-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background-color: rgba(200, 121, 77, 0.14);
+  color: var(--color-terracotta);
+  padding: 0.25rem 0.55rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(200, 121, 77, 0.32);
+  line-height: 1;
+}
+
+/* Flexbox Utilities */
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.flex-wrap {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.gap-1 { gap: var(--space-1); }
+.gap-2 { gap: var(--space-2); }
+.gap-3 { gap: var(--space-3); }
+.gap-4 { gap: var(--space-4); }
+.gap-6 { gap: var(--space-6); }
+.gap-8 { gap: var(--space-8); }
+
+/* Grid Helper */
+.grid {
+  display: grid;
+}
+
+/* ==========================================================================
+   4. Reduced Motion Preferences
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
